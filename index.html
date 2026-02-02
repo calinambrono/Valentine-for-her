@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Andreea ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            max-width: 430px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2.4em;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+            height: 120px;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 1.05em;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.25s ease;
+            position: absolute;
+        }
+
+        #yes {
+            background: white;
+            color: #ff4d6d;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #no {
+            background: #ffb3c1;
+            color: #8b1e3f;
+        }
+
+        #finalMessage {
+            display: none;
+            margin-top: 25px;
+            font-size: 1.15em;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Andreea ❤️</h1>
+
+        <p>
+            Question très sérieuse.<br><br>
+            Plus sérieuse que “tu veux encore des frites ?” 🍟  
+            et presque aussi importante que “film ou série ?” 😌
+        </p>
+
+        <p style="margin-top:20px;">
+            <strong>Veux-tu être ma Valentine ? 💘</strong>
+        </p>
+
+        <div class="buttons" id="buttons">
+            <button id="yes" onclick="yesClicked()">
+                Oui, évidemment
+            </button>
+
+            <button id="no">
+                Non
+            </button>
+        </div>
+
+        <div id="finalMessage">
+            💖 Félicitations Andreea 💖<br><br>
+            Tu viens officiellement d’accepter :
+            <br>✔ des fous rires  
+            <br>✔ des câlins illimités  
+            <br>✔ quelqu’un qui t’aime très fort ❤️  
+            <br><br>
+            (Et ce choix est irréversible 😏)
+        </div>
+    </div>
+
+    <script>
+        const noButton = document.getElementById("no");
+        let scale = 1;
+
+        noButton.addEventListener("mouseover", () => {
+            scale -= 0.15;
+            if (scale <= 0.2) {
+                noButton.style.display = "none";
+                return;
+            }
+            noButton.style.transform = `scale(${scale})`;
+
+            const x = Math.random() * 260;
+            const y = Math.random() * 80;
+            noButton.style.left = x + "px";
+            noButton.style.top = y + "px";
+        });
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        function yesClicked() {
+            document.getElementById("buttons").style.display = "none";
+            document.getElementById("finalMessage").style.display = "block";
+
+            // pluie de cœurs 💕
+            setInterval(createHeart, 200);
+        }
+    </script>
+</body>
+</html>
